@@ -23,6 +23,8 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- favico -->
+    <link rel="icon" href="favico.jpg" type="image/jpg">
     <!-- Animate.css for animations -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     
@@ -44,11 +46,13 @@
             --text-dark: #3A2C1C;
             --text-light: #FFFFFF;
             --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --transition-fast: all 0.25s ease;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
             --border-radius: 16px;
             --gradient-gold: linear-gradient(135deg, var(--primary-gold) 0%, #F4D03F 100%);
             --gradient-brown: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-brown) 100%);
+            --glow-gold: 0 0 15px rgba(212, 175, 55, 0.5);
         }
 
         body {
@@ -120,6 +124,7 @@
             position: relative;
         }
 
+        /* Enhanced Button Styles */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -138,6 +143,7 @@
             position: relative;
             overflow: hidden;
             z-index: 1;
+            transform: translateY(0);
         }
 
         .btn:before {
@@ -157,9 +163,8 @@
         }
 
         .btn:hover {
-            transform: translateY(-5px) scale(1.03);
-            box-shadow: var(--shadow-hover);
-            letter-spacing: 0.5px;
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover), var(--glow-gold);
         }
 
         .btn i {
@@ -180,29 +185,36 @@
             background: white;
         }
 
-        /* Header - Modern Sticky Header */
+        /* Enhanced Header with Smart Hide/Show */
         header {
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 1000;
-            padding: 20px 0;
-            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            padding: 25px 0;
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform: translateY(0);
+            background: transparent;
+            box-shadow: none;
+            border-bottom: 1px solid transparent;
         }
 
         header.transparent {
             background: transparent;
             box-shadow: none;
-            padding: 25px 0;
         }
 
         header.scrolled {
             background: rgba(44, 24, 16, 0.98);
             backdrop-filter: blur(15px) saturate(180%);
             -webkit-backdrop-filter: blur(15px) saturate(180%);
-            padding: 15px 0;
+            padding: 18px 0;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        header.hide {
+            transform: translateY(-100%);
         }
 
         .header-container {
@@ -217,6 +229,7 @@
             gap: 20px;
             color: white;
             transition: var(--transition);
+            z-index: 1001;
         }
 
         .logo:hover {
@@ -226,10 +239,8 @@
         .logo-img {
             height: 70px;
             width: 70px;
-            object-fit: contain;
+            object-fit: cover;
             filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
-            border-radius: 50%;
-            background: white;
             padding: 5px;
         }
 
@@ -255,7 +266,7 @@
             letter-spacing: 1px;
         }
 
-        /* Enhanced Navigation */
+        /* Enhanced Navigation with Elegant Underline Animation */
         .nav-menu {
             display: flex;
             align-items: center;
@@ -269,45 +280,56 @@
         .nav-menu a {
             color: white;
             font-weight: 600;
-            font-size: 1.15rem;
-            padding: 8px 5px;
+            font-size: 1rem;
             position: relative;
             transition: var(--transition);
             display: inline-block;
         }
 
+        .nav-menu a:not(.btn) {
+            overflow: hidden;
+        }
+
+        .nav-menu a:not(.btn):before,
         .nav-menu a:not(.btn):after {
             content: '';
             position: absolute;
-            width: 0;
-            height: 3px;
+            width: 100%;
+            height: 1px;
             background: var(--gradient-gold);
             bottom: 0;
             right: 0;
-            border-radius: 3px;
-            transition: var(--transition);
-            transform-origin: right;
+            transform: translateX(-100%);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .nav-menu a:not(.btn):before {
+            transform: translateX(100%);
+        }
+
+        .nav-menu a:not(.btn):hover:before {
+            transform: translateX(0);
+        }
+
+        .nav-menu a:not(.btn):hover:after {
+            transform: translateX(0);
+            transition-delay: 0.3s;
         }
 
         .nav-menu a:not(.btn):hover {
             color: var(--primary-gold);
-            transform: translateY(-3px);
-        }
-
-        .nav-menu a:not(.btn):hover:after {
-            width: 100%;
-            transform-origin: left;
         }
 
         .nav-menu a.active {
             color: var(--primary-gold);
         }
 
+        .nav-menu a.active:before,
         .nav-menu a.active:after {
-            width: 100%;
+            transform: translateX(0);
         }
 
-        /* Enhanced Hamburger Menu */
+        /* Enhanced Hamburger Menu with Modern Animation */
         .mobile-toggle {
             display: none;
             width: 35px;
@@ -315,6 +337,8 @@
             position: relative;
             cursor: pointer;
             z-index: 1001;
+            background: transparent;
+            border: none;
         }
 
         .mobile-toggle span {
@@ -327,35 +351,143 @@
             opacity: 1;
             left: 0;
             transform: rotate(0deg);
-            transition: .25s ease-in-out;
+            transition: 0.35s cubic-bezier(0.68, -0.6, 0.32, 1.6);
         }
 
         .mobile-toggle span:nth-child(1) {
             top: 0px;
+            width: 100%;
         }
 
         .mobile-toggle span:nth-child(2) {
             top: 12px;
             width: 80%;
+            transform-origin: right center;
         }
 
         .mobile-toggle span:nth-child(3) {
             top: 24px;
+            width: 60%;
+            transform-origin: right center;
         }
 
         .mobile-toggle.open span:nth-child(1) {
             top: 12px;
-            transform: rotate(135deg);
+            transform: rotate(45deg);
+            width: 100%;
         }
 
         .mobile-toggle.open span:nth-child(2) {
             opacity: 0;
-            left: -60px;
+            transform: translateX(30px) rotate(180deg);
+            width: 0;
         }
 
         .mobile-toggle.open span:nth-child(3) {
             top: 12px;
-            transform: rotate(-135deg);
+            transform: rotate(-45deg);
+            width: 100%;
+        }
+
+        /* Enhanced Sidebar/Mobile Menu */
+        .nav-menu {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(44, 24, 16);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 120px 40px 40px;
+                transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                z-index: 1000;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+                border-left: 1px solid rgba(212, 175, 55, 0.2);
+                overflow-y: auto;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 100%;
+                height: 5px;
+                background: var(--gradient-gold);
+            }
+            
+            .nav-menu li {
+                width: 100%;
+                margin-bottom: 10px;
+                opacity: 0;
+                transform: translateX(30px);
+                transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            }
+            
+            .nav-menu.active li {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            .nav-menu.active li:nth-child(1) { transition-delay: 0.1s; }
+            .nav-menu.active li:nth-child(2) { transition-delay: 0.2s; }
+            .nav-menu.active li:nth-child(3) { transition-delay: 0.3s; }
+            .nav-menu.active li:nth-child(4) { transition-delay: 0.4s; }
+            .nav-menu.active li:nth-child(5) { transition-delay: 0.5s; }
+            
+            .nav-menu a {
+                font-size: 1rem;
+                padding: 10px 0;
+                display: block;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-menu a:not(.btn):before,
+            .nav-menu a:not(.btn):after {
+                height: 1px;
+                width: 50px;
+                right: auto;
+                left: 0;
+            }
+            
+            .nav-menu a:not(.btn):before {
+                transform: translateX(-100%);
+            }
+            
+            .nav-menu a:not(.btn):after {
+                transform: translateX(100%);
+            }
+            
+            .nav-menu a:not(.btn):hover:before,
+            .nav-menu a:not(.btn):hover:after {
+                transform: translateX(0);
+            }
+            
+            .nav-menu a.btn {
+                width: 100%;
+                margin-top: 30px;
+                text-align: center;
+                align-self: center;
+                justify-content: center;
+            }
         }
 
         /* Hero Section - Enhanced */
@@ -364,7 +496,7 @@
                 radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
                 linear-gradient(rgba(44, 24, 16, 0.85), rgba(44, 24, 16, 0.92)), 
-                url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+                url('images/hero-image.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -684,7 +816,7 @@
             transform: translateY(-2px);
         }
 
-        /* Location & Contact Section - Enhanced */
+        /* Location & Contact Section - Enhanced (Removed Form) */
         .location-contact {
             background-color: var(--light-bg);
             position: relative;
@@ -799,6 +931,57 @@
             text-decoration: underline;
         }
 
+        /* WhatsApp Contact Box */
+        .whatsapp-contact-box {
+            margin-top: 40px;
+            background: rgba(37, 211, 102, 0.08);
+            border: 2px solid rgba(37, 211, 102, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .whatsapp-contact-box h4 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .whatsapp-contact-box h4 i {
+            color: #25D366;
+            font-size: 1.8rem;
+        }
+
+        .whatsapp-contact-box p {
+            margin-bottom: 25px;
+            color: #5a4a3a;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-contact-box .btn {
+            background: #25D366;
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-contact-box .btn:hover {
+            background: #128C7E;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-contact-box .btn i {
+            font-size: 1.4rem;
+        }
+
         .map-container {
             border-radius: var(--border-radius);
             overflow: hidden;
@@ -825,48 +1008,6 @@
             padding: 20px;
             text-align: center;
             font-weight: 600;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            margin-top: 40px;
-            background: rgba(139, 69, 19, 0.03);
-            padding: 30px;
-            border-radius: 16px;
-            border: 1px solid rgba(139, 69, 19, 0.1);
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 600;
-            color: var(--primary-dark);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px 20px;
-            border: 2px solid rgba(139, 69, 19, 0.2);
-            border-radius: 10px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1rem;
-            transition: var(--transition);
-            background: white;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-        }
-
-        .form-control.textarea {
-            min-height: 150px;
-            resize: vertical;
         }
 
         /* Footer */
@@ -1043,9 +1184,45 @@
         }
 
         .whatsapp-float:hover {
-            transform: scale(1.1);
-            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
-            animation: none;
+            transform: scale(1.2);
+            box-shadow: 0 12px 50px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-brown);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            z-index: 998;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--gradient-gold);
+            color: var(--text-dark);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover), var(--glow-gold);
         }
 
         /* Animations */
@@ -1127,52 +1304,6 @@
                 display: block;
             }
             
-            .nav-menu {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 85%;
-                height: 100vh;
-                background: rgba(44, 24, 16, 0.98);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: flex-start;
-                padding: 100px 40px 40px;
-                transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-                z-index: 1000;
-                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
-                border-left: 1px solid rgba(212, 175, 55, 0.2);
-            }
-            
-            .nav-menu.active {
-                right: 0;
-            }
-            
-            .nav-menu li {
-                width: 100%;
-                margin-bottom: 20px;
-            }
-            
-            .nav-menu a {
-                font-size: 1.3rem;
-                padding: 15px 0;
-                display: block;
-                width: 100%;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-            
-            .nav-menu a:not(.btn):after {
-                display: none;
-            }
-            
-            .nav-menu a.btn {
-                width: auto;
-                margin-top: 20px;
-                align-self: center;
-            }
-            
             .hero {
                 padding: 180px 0 100px;
             }
@@ -1204,6 +1335,22 @@
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
+            
+            .scroll-to-top,
+            .whatsapp-float {
+                left: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+            
+            .scroll-to-top {
+                bottom: 25px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+            }
         }
 
         @media (max-width: 576px) {
@@ -1232,12 +1379,20 @@
                 gap: 40px;
             }
             
+            .scroll-to-top,
             .whatsapp-float {
-                width: 60px;
-                height: 60px;
-                font-size: 1.8rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+                left: 15px;
+            }
+            
+            .scroll-to-top {
                 bottom: 20px;
-                left: 20px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
             }
         }
 
@@ -1254,12 +1409,24 @@
                 padding: 14px 25px;
                 font-size: 1rem;
             }
+            
+            .scroll-to-top,
+            .whatsapp-float {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Scroll to Top Button -->
+    <a href="#" class="scroll-to-top" id="scrollToTop" aria-label="انتقل إلى الأعلى">
+        <i class="fas fa-chevron-up"></i>
+    </a>
 
     <!-- WhatsApp Float Button -->
     <a href="https://wa.me/201020009191" class="whatsapp-float" target="_blank" aria-label="تواصل عبر واتساب">
@@ -1270,25 +1437,25 @@
     <header id="header" class="transparent">
         <div class="container header-container">
             <a href="#home" class="logo">
-                <img src="images/logo.jpg" alt="بابا فينو Logo" class="logo-img">
+                <img src="images/logo-new.png" alt="بابا فينو Logo" class="logo-img">
                 <div class="logo-text">
                     <h1>بابا فينو</h1>
                     <span>منذ 1960</span>
                 </div>
             </a>
             
-            <div class="mobile-toggle" id="mobile-toggle">
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="قائمة التنقل">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="active">الرئيسية</a></li>
                 <li><a href="#about">عن بابا فينو</a></li>
                 <li><a href="#signature">الأصناف المميزة</a></li>
                 <li><a href="#location">الموقع والتواصل</a></li>
-                <li><a href="tel:01020009191" class="btn btn-gold"><i class="fas fa-phone"></i> اطلب الآن</a></li>
+                <li><a href="tel:01020009191" class="btn btn-gold" style="color: var(--dark-bg);"><i class="fas fa-phone"></i> اطلب الآن</a></li>
             </ul>
         </div>
     </header>
@@ -1309,7 +1476,7 @@
     <section id="about" class="about">
         <div class="container about-container">
             <div class="about-img animate">
-                <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="مخبز بابا فينو الداخلي">
+                <img src="images/about-image.jpg" alt="مخبز بابا فينو الداخلي">
             </div>
             <div class="about-content animate">
                 <div class="years-badge"><i class="fas fa-award"></i> أكثر من 60 عامًا من الخبرة</div>
@@ -1329,7 +1496,7 @@
             <div class="items-grid">
                 <div class="item-card animate">
                     <div class="item-img">
-                        <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="عيش فينو">
+                        <img src="images/service-1.jpg" alt="عيش فينو">
                     </div>
                     <div class="item-content">
                         <h3><i class="fas fa-bread-slice"></i> عيش فينو الطازج</h3>
@@ -1344,7 +1511,7 @@
                 
                 <div class="item-card animate">
                     <div class="item-img">
-                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="دوناتس بابا فينو">
+                        <img src="images/service-2.jpg" alt="دوناتس بابا فينو">
                     </div>
                     <div class="item-content">
                         <h3><i class="fas fa-doughnut"></i> دوناتس بابا فينو</h3>
@@ -1359,7 +1526,7 @@
                 
                 <div class="item-card animate">
                     <div class="item-img">
-                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="كرواسون بابا فينو">
+                        <img src="images/service-3.jpg" alt="كرواسون بابا فينو">
                     </div>
                     <div class="item-content">
                         <h3><i class="fas fa-croissant"></i> كرواسون بابا فينو</h3>
@@ -1374,7 +1541,7 @@
                 
                 <div class="item-card animate">
                     <div class="item-img">
-                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="حلويات شرقية">
+                        <img src="images/service-4.jpg" alt="حلويات شرقية">
                     </div>
                     <div class="item-content">
                         <h3><i class="fas fa-cookie-bite"></i> حلويات شرقية مميزة</h3>
@@ -1438,26 +1605,13 @@
                         </div>
                     </div>
                     
-                    <!-- Contact Form -->
-                    <div class="contact-form">
-                        <h4>تواصل معنا</h4>
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">الاسم الكريم</label>
-                                <input type="text" id="name" class="form-control" placeholder="أدخل اسمك" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">رقم الهاتف</label>
-                                <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم هاتفك" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="message">رسالتك</label>
-                                <textarea id="message" class="form-control textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn" style="width: 100%;">
-                                <i class="fas fa-paper-plane"></i> إرسال الرسالة
-                            </button>
-                        </form>
+                    <!-- WhatsApp Contact Box (Replaces Form) -->
+                    <div class="whatsapp-contact-box">
+                        <h4><i class="fab fa-whatsapp"></i> تواصل معنا عبر واتساب</h4>
+                        <p>للاستفسارات أو الطلبات، يمكنك التواصل معنا مباشرة عبر واتساب. فريقنا متواجد للإجابة على استفساراتك وتلقي طلباتك.</p>
+                        <a href="https://wa.me/201020009191" class="btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                        </a>
                     </div>
                 </div>
                 
@@ -1504,7 +1658,6 @@
             </div>
             
             <div class="copyright">
-       
                 <p>© 2025 بابا فينو. جميع الحقوق محفوظة. | تصميم الموقع: متخصص في التسويق الرقمي</p>
                 <p>٢ شارع طمازين - فلمنج، الإسكندرية، مصر | هاتف: 01020009191</p>
                 <p>نفتح أبوابنا يوميًا من 7 صباحًا حتى 12 منتصف الليل | خدمة التوصيل متاحة</p>
@@ -1532,13 +1685,14 @@
             });
         });
         
-        // Enhanced Sticky Header with Transparency
+        // Smart Header Hide/Show on Scroll
         const header = document.getElementById('header');
-        const heroSection = document.getElementById('home');
-        const heroHeight = heroSection.offsetHeight;
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        let lastScrollTop = 0;
         
         window.addEventListener('scroll', () => {
             const scrollPosition = window.scrollY;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             
             // Scroll progress bar
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -1553,6 +1707,23 @@
             } else {
                 header.classList.add('transparent');
                 header.classList.remove('scrolled');
+            }
+            
+            // Smart hide/show header on scroll
+            if (scrollTop > lastScrollTop && scrollTop > 300) {
+                // Scrolling down - hide header
+                header.classList.add('hide');
+            } else if (scrollTop < lastScrollTop) {
+                // Scrolling up - show header
+                header.classList.remove('hide');
+            }
+            lastScrollTop = scrollTop;
+            
+            // Show/hide scroll to top button
+            if (scrollPosition > 500) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
             }
             
             // Active nav link based on scroll position
@@ -1619,29 +1790,13 @@
             });
         });
         
-        // Contact Form Submission
-        const contactForm = document.getElementById('contactForm');
-        
-        contactForm.addEventListener('submit', function(e) {
+        // Scroll to Top Button
+        scrollToTopBtn.addEventListener('click', function(e) {
             e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const message = document.getElementById('message').value;
-            
-            // Here you would normally send the form data to a server
-            // For now, we'll just show a success message
-            alert(`شكراً ${name}! تم استلام رسالتك بنجاح. سنتواصل معك على ${phone} في أقرب وقت.`);
-            
-            // Reset form
-            contactForm.reset();
-            
-            // Create a WhatsApp message
-            const whatsappMessage = `مرحباً، أنا ${name}\nرقم هاتفي: ${phone}\nالرسالة: ${message}`;
-            const encodedMessage = encodeURIComponent(whatsappMessage);
-            
-            // Optionally open WhatsApp with the message
-            // window.open(`https://wa.me/201020009191?text=${encodedMessage}`, '_blank');
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
         
         // Initialize animations on page load
@@ -1664,6 +1819,14 @@
             if (hero) {
                 hero.style.backgroundPosition = `center ${-rate}px`;
             }
+        });
+        
+        // Prevent default for WhatsApp links to avoid form submission reference
+        document.querySelectorAll('a[href*="whatsapp"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Allow normal link behavior - will open WhatsApp
+                console.log('Opening WhatsApp...');
+            });
         });
     </script>
 </body>
